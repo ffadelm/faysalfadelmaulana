@@ -1,7 +1,6 @@
 "use client";
 
 import { useTheme } from "@/context/theme-context";
-import React from "react";
 import { BsMoon, BsSun } from "react-icons/bs";
 
 export default function ThemeSwitch() {
@@ -9,10 +8,18 @@ export default function ThemeSwitch() {
 
   return (
     <button
-      className="fixed bottom-5 right-5 bg-white w-[3rem] h-[3rem] bg-opacity-80 backdrop-blur-[0.5rem] border border-white border-opacity-40 shadow-2xl rounded-full flex items-center justify-center hover:scale-[1.15] active:scale-105 transition-all dark:bg-gray-950"
+      type="button"
+      className="fixed bottom-4 right-4 z-[1001] flex h-12 w-12 items-center justify-center rounded-full border border-white/50 bg-white/85 shadow-xl shadow-black/10 backdrop-blur-lg transition hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:border-white/10 dark:bg-gray-950/85 sm:bottom-5 sm:right-5"
       onClick={toggleTheme}
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+      title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+      aria-pressed={theme === "dark"}
     >
-      {theme === "light" ? <BsSun /> : <BsMoon />}
+      {theme === "light" ? (
+        <BsSun aria-hidden="true" />
+      ) : (
+        <BsMoon aria-hidden="true" />
+      )}
     </button>
   );
 }

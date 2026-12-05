@@ -4,12 +4,38 @@
 
 html {
   --line-color: #e5e7eb;
+  scroll-behavior: smooth;
 }
 
 html.dark {
   --line-color: rgba(255, 255, 255, 0.2);
 }
 
+body {
+  min-width: 320px;
+}
+
+.section-container {
+  @apply mx-auto w-full;
+}
+
 .borderBlack {
   @apply border border-black/10;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  @apply bg-gray-300 text-gray-950 dark:bg-white/20 dark:text-white;
+}
+
+:focus-visible {
+  scroll-margin-top: 6rem;
 }

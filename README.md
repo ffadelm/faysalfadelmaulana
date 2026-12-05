@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Faysal Fadel Maulana — Personal Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20.9 or newer (an active LTS release is recommended).
+- npm.
+
+## Getting started
+
+```bash
+npm install
+```
+
+This project pins the patched Next.js 15.5.29 release and React 19.3.1. Run `npm install` once after extracting the archive so npm refreshes `package-lock.json` to match those updated versions. Then use `npm run lint` and `npm run build` to verify the local environment.
+
+Create `.env.local` in the project root for the contact form:
+
+```env
+RESEND_API_KEY=your_resend_api_key
+```
+
+The portfolio pages can run without the Resend key, but the contact form needs a valid key to send messages. Keep `.env.local` private and never commit it.
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev     # Local development
+npm run lint    # ESLint checks
+npm run build   # Production build
+npm run start   # Run the production build
+```
 
-## Learn More
+## Contact form security note
 
-To learn more about Next.js, take a look at the following resources:
+The contact form validates email and message input on the server, uses a honeypot field, and applies a best-effort in-memory request limit. The in-memory limit is not shared across serverless instances. Before relying on it in production, configure a durable rate-limit store such as Redis/Upstash or an equivalent platform-level protection.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `.env.example` for the required variable names. Do not put server secrets in variables prefixed with `NEXT_PUBLIC_`.

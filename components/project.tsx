@@ -1,62 +1,77 @@
 "use client";
 
-import { useRef } from "react";
-import { projectsData } from "@/lib/data";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
+import { LuArrowUpRight } from "react-icons/lu";
+import { projectsData } from "@/lib/data";
 
 type ProjectProps = (typeof projectsData)[number];
 
-export default function Project({ title, description, tags, url, imageUrl }: ProjectProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "1.33 1"],
-  });
-  const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
-
+export default function Project({
+  title,
+  description,
+  tags,
+  url,
+  imageUrl,
+  category,
+}: ProjectProps) {
   return (
-    <motion.div
-      ref={ref}
-      style={{
-        scale: scaleProgess,
-        opacity: opacityProgess,
-      }}
-      className="group mb-3 sm:mb-8 last:mb-0"
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.4 }}
+      className="group min-w-0 overflow-hidden rounded-2xl border border-black/[0.07] bg-white/80 shadow-sm shadow-black/[0.025] transition duration-300 hover:-translate-y-1 hover:border-black/[0.14] hover:shadow-lg hover:shadow-black/[0.06] dark:border-white/10 dark:bg-white/[0.045] dark:hover:border-white/20 dark:hover:shadow-black/20"
     >
-      <section className="bg-gray-100 max-w-[42rem] border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:h-[20rem] hover:bg-gray-200 transition sm:group-even:pl-8 dark:text-white dark:bg-white/10 dark:hover:bg-white/20">
-        <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full">
-          <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
-            <h3 className="text-2xl font-semibold">{title}</h3>
-            <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">{description}</p>
-            <ul className="flex flex-wrap mt-4 gap-2 sm:mt-auto">
-              {tags.map((tag, index) => (
-                <li className="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:text-white/70" key={index}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title} project in a new tab`}
+        className="flex h-full flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-500"
+      >
+        <div className="relative aspect-[16/10] overflow-hidden bg-gray-100 dark:bg-white/[0.06]">
+          <Image
+            src={imageUrl}
+            alt={`${title} project preview`}
+            width={960}
+            height={600}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 440px"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
+          />
+        </div>
+        <div className="flex flex-1 flex-col p-5 sm:p-5">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-gray-100 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-600 dark:bg-white/[0.08] dark:text-white/60">
+              {category}
+            </span>
+            <LuArrowUpRight
+              className="shrink-0 text-gray-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gray-900 dark:group-hover:text-white"
+              size={18}
+              aria-hidden="true"
+            />
           </div>
-        </a>
-        <Image
-          src={imageUrl}
-          alt="Project I worked on"
-          quality={95}
-          className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
-        transition 
-        group-hover:scale-[1.04]
-        group-hover:-translate-x-3
-        group-hover:translate-y-3
-        group-hover:-rotate-2
-
-        group-even:group-hover:translate-x-3
-        group-even:group-hover:translate-y-3
-        group-even:group-hover:rotate-2
-
-        group-even:right-[initial] group-even:-left-40"
-        />
-      </section>
-    </motion.div>
+          <h3 className="text-base font-semibold leading-snug text-gray-900 dark:text-white sm:text-lg">
+            {title}
+          </h3>
+          <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-white/60">
+            {description}
+          </p>
+          <ul
+            className="mt-4 flex flex-wrap gap-1.5"
+            aria-label={`${title} technologies`}
+          >
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-lg bg-gray-100 px-2.5 py-1 text-[10px] font-medium text-gray-600 dark:bg-white/[0.07] dark:text-white/60"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </a>
+    </motion.article>
   );
 }
