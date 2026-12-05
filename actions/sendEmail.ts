@@ -80,7 +80,7 @@ export const sendEmail = async (formData: FormData) => {
   try {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: "Portfolio Contact <ffadelm0107@gmail.com>",
+      from: "Portfolio Contact <onboarding@resend.dev>",
       to: "ffadelm0107@gmail.com",
       subject: "New message from your portfolio",
       replyTo: senderEmail,
