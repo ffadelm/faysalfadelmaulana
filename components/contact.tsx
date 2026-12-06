@@ -91,7 +91,7 @@ export default function Contact() {
             autoComplete="off"
           />
         </div>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-left text-xs leading-5 text-gray-500 dark:text-white/45">
             Your email is only used to reply to your message.
           </p>

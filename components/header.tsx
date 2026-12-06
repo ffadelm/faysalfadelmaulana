@@ -21,7 +21,7 @@ export default function Header() {
         aria-label="Main navigation"
         className="fixed left-1/2 top-[0.2rem] z-[1000] w-[calc(100%-1.25rem)] max-w-[35rem] -translate-x-1/2"
       >
-        <ul className="no-scrollbar flex w-full items-center justify-start gap-0.5 overflow-x-auto whitespace-nowrap px-2 py-2 text-xs font-medium text-gray-500 sm:justify-center sm:gap-3 sm:text-sm">
+        <ul className="no-scrollbar flex w-full items-center justify-start gap-0 overflow-x-auto overscroll-x-contain whitespace-nowrap px-1.5 py-2 text-xs font-medium text-gray-500 sm:justify-center sm:gap-3 sm:px-2 sm:text-sm">
           {links.map((link) => (
             <motion.li
               className="relative flex shrink-0 items-center justify-center"
@@ -34,7 +34,7 @@ export default function Header() {
                   activeSection === link.name ? "location" : undefined
                 }
                 className={clsx(
-                  "relative flex items-center justify-center rounded-full px-2.5 py-3 transition hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 dark:text-gray-400 dark:hover:text-white sm:px-3",
+                  "relative flex items-center justify-center rounded-full px-2 py-3 transition hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 dark:text-gray-400 dark:hover:text-white sm:px-3",
                   activeSection === link.name &&
                     "text-gray-950 dark:text-white",
                 )}
